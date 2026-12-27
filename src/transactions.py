@@ -11,7 +11,7 @@ def addincome():
         return
     incomestatement = {
         "source": source,
-        "income": income,
+        "amount": income,
         "type": "income"
     }
     transactions.append(incomestatement)
@@ -29,9 +29,17 @@ def addexpense():
         print("Expense amount must be a valid number")
         return
     expensestatement = {
-        "Expense Type": expense,
-        "Expense Cost": expensecost,
+        "source": expense,
+        "amount": expensecost,
         "type": "expense"
     }
     transactions.append(expensestatement)
+    print("expense added")
 
+def viewtransactions():
+    if not transactions:
+        print("No transactions yet.")
+        return
+    for i, t in enumerate(transactions, 1):
+        sign = "+" if t["type"] == "income" else "-"
+        print(f"{i}. {t['type']:<2} {t['source']:<2} {sign}${t['amount']:.2f}")
