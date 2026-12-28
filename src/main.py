@@ -1,4 +1,5 @@
 from transactions import addincome, addexpense, viewtransactions
+from balances import viewbalance
 def openingdisplay():
     print("1. Adding income")
     print("2. Add expense")
@@ -18,7 +19,7 @@ def main():
         elif choice == "3":
             viewtransactions()
         elif choice == "4":
-            print("View Avaiable balance selected")
+            viewbalance()
         elif choice == "5": 
             print("Close selected")
             break
