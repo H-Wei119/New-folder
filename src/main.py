@@ -24,7 +24,7 @@ def main():
             print("")
             viewtransactions(transactions)
         elif choice == "4":
-            viewbalance()
+            viewbalance(transactions)
         elif choice == "5": 
             savetransactions(transactions, "transactions.json")
             print("Close selected")

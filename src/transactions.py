@@ -1,4 +1,6 @@
 transactions = []
+categories = ["Food", "Transport", "Entertainment", "Utilities", "Healthcare", "Education", "Shopping", "Travel", "Other"]
+
 def addincome(transactions):
     source = input("Source of income: ")
     try:
@@ -19,7 +21,7 @@ def addincome(transactions):
 
 
 def addexpense(transactions): 
-    expense = input("Expense type: ")
+    expense = getcategory()
     try:  
         expensecost = float(input("Enter expense amount: "))
         if expensecost <= 0:
@@ -31,7 +33,7 @@ def addexpense(transactions):
     expensestatement = {
         "source": expense,
         "amount": expensecost,
-        "type": "expense"
+        "type": "Expense"
     }
     transactions.append(expensestatement)
     print("expense added")
@@ -43,3 +45,20 @@ def viewtransactions(transactions):
     for i, t in enumerate(transactions, 1):
         sign = "+" if t["type"] == "income" else "-"
         print(f"{i}. {t['type']:<2} {t['source']:<2} {sign}${t['amount']:.2f}")
+
+def printcategories():
+    for i, category in enumerate(categories, 1):
+        print(f"{i}. {category}")
+
+def getcategory():
+    print("Select a category:")
+    printcategories()
+    while True:
+        try:
+            choice = int(input("Enter the number of the category: "))
+            if 1 <= choice <= len(categories):
+                return categories[choice - 1]
+            else:
+                print(f"Please enter a number between 1 and {len(categories)}.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
