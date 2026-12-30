@@ -1,5 +1,7 @@
 from transactions import addincome, addexpense, viewtransactions
 from balances import viewbalance
+from data import savetransactions, loadtransactions
+import json
 def openingdisplay():
     print("1. Adding income")
     print("2. Add expense")
@@ -9,18 +11,22 @@ def openingdisplay():
 
 def main(): 
     print("Personal Finance Tracker\n")
+    transactions = loadtransactions("transactions.json")
     openingdisplay()
     while True:
         choice = input("Choose an option 1-5: ")
         if choice == "1":
-            addincome()
+            addincome(transactions)
         elif choice == "2":
-            addexpense()
+            addexpense(transactions)
         elif choice == "3":
-            viewtransactions()
+            print("-----Transactions-----")
+            print("")
+            viewtransactions(transactions)
         elif choice == "4":
             viewbalance()
         elif choice == "5": 
+            savetransactions(transactions, "transactions.json")
             print("Close selected")
             break
         else:

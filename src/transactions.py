@@ -1,8 +1,8 @@
 transactions = []
-def addincome():
+def addincome(transactions):
     source = input("Source of income: ")
     try:
-        income = float(input("Enter income amount:"))
+        income = float(input("Enter income amount: "))
         if income <= 0:
             print("Income must be greater than 0")
             return
@@ -18,7 +18,7 @@ def addincome():
     print("Income added")
 
 
-def addexpense(): 
+def addexpense(transactions): 
     expense = input("Expense type: ")
     try:  
         expensecost = float(input("Enter expense amount: "))
@@ -36,7 +36,7 @@ def addexpense():
     transactions.append(expensestatement)
     print("expense added")
 
-def viewtransactions():
+def viewtransactions(transactions):
     if not transactions:
         print("No transactions yet.")
         return
