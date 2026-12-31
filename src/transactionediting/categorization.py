@@ -1,5 +1,6 @@
 
 categories = ["Food", "Transport", "Entertainment", "Utilities", "Healthcare", "Education", "Shopping", "Travel", "Other"]
+
 def printcategories():
     for i, category in enumerate(categories, 1):
         print(f"{i}. {category}")
