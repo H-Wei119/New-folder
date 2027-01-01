@@ -1,3 +1,4 @@
+from calenderdates import validdate
 from transactionediting.categorization import getcategory
 transactions = []
 categories = ["Food", "Transport", "Entertainment", "Utilities", "Healthcare", "Education", "Shopping", "Travel", "Other"]
@@ -31,10 +32,13 @@ def addexpense(transactions):
     except ValueError: 
         print("Expense amount must be a valid number")
         return
+    year, month, day = validdate()
+    date = f"{year:04d}-{month:02d}-{day:02d}"
     expensestatement = {
         "source": expense,
         "amount": expensecost,
-        "type": "Expense"
+        "type": "Expense",
+        "date": date
     }
     transactions.append(expensestatement)
     print("expense added")
@@ -45,4 +49,4 @@ def viewtransactions(transactions):
         return
     for i, t in enumerate(transactions, 1):
         sign = "+" if t["type"] == "income" else "-"
-        print(f"{i}. {t['type']:<2} {t['source']:<2} {sign}${t['amount']:.2f}")
+        print(f"{i}. {t['date']} {t['type']:<2} {t['source']:<2} {sign}${t['amount']:.2f}")
