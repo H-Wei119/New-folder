@@ -2,6 +2,7 @@
     {
         "source": "da",
         "amount": 33.0,
-        "type": "income"
+        "type": "income",
+        "date": "2023-10-01"
     }
 ]
