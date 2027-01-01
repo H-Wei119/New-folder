@@ -13,10 +13,13 @@ def addincome(transactions):
     except ValueError:
         print("Provide valid income number")
         return
+    year, month, day = validdate()
+    date = f"{year:04d}-{month:02d}-{day:02d}"
     incomestatement = {
         "source": source,
         "amount": income,
-        "type": "income"
+        "type": "income",
+        "date": date
     }
     transactions.append(incomestatement)
     print("Income added")
